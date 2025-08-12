@@ -1,16 +1,18 @@
-const express = require("express");
-const app = express();
-const PORT = 5000;
+const express = require('express');
+const cors = require('cors');
 
-// Middleware (optional)
+const app = express();
+
+app.use(cors());
 app.use(express.json());
 
-// ✅ API route
 app.get("/api/hello", (req, res) => {
-  res.json({ message: "Hello from Backend!" });
+  res.json({ message: "Hello from backend!" });
 });
 
-// Start server
-app.listen(PORT, () => {
-  console.log(`✅ Backend running at http://localhost:${PORT}`);
+
+// This should be at the end
+app.listen(5000, '0.0.0.0', () => {
+    console.log("Server running on port 5000");
 });
+

@@ -1,12 +1,22 @@
+# Dockerfile.backend
 FROM node:18
 
 WORKDIR /app
 
-COPY package*.json ./
-RUN npm install
+# Copy backend package.json and package-lock.json
+COPY backend/package*.json ./
 
-COPY . .
+# Install dependencies and nodemon globally
+RUN npm install -g nodemon && npm install
 
+# Copy backend source code
+COPY backend/ .
+
+# Expose backend port
 EXPOSE 5000
-CMD ["node", "server.js"]
+
+# Run with nodemon for live reload in dev mode
+CMD ["nodemon", "server.js"]
+
+
 
